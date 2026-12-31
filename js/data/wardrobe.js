@@ -1,10 +1,10 @@
 // Каталог кукол, причёсок, одежды и аксессуаров — чистая векторная аниме-графика (SVG)
 // Позиционирование задаётся в процентах от контейнера куклы (230x330)
-import { EXTRA_WARDROBE_ITEMS } from './wardrobe_extra.js';
-import { FACE_WARDROBE_ITEMS } from './wardrobe_faces.js';
-import { NEWYEAR_AND_SHOES_ITEMS } from './wardrobe_newyear.js';
-import { VIP_WARDROBE_ITEMS } from './wardrobe_vip.js';
-import { DENIM_WARDROBE_ITEMS } from './wardrobe_denim.js';
+import { EXTRA_WARDROBE_ITEMS } from './wardrobe_extra.js?v=2.2';
+import { FACE_WARDROBE_ITEMS } from './wardrobe_faces.js?v=2.2';
+import { NEWYEAR_AND_SHOES_ITEMS } from './wardrobe_newyear.js?v=2.2';
+import { VIP_WARDROBE_ITEMS } from './wardrobe_vip.js?v=2.2';
+import { DENIM_WARDROBE_ITEMS } from './wardrobe_denim.js?v=2.2';
 
 export const DOLLS = [
   {

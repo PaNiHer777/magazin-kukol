@@ -1,5 +1,5 @@
 // Дом продавца: 4 комнаты, обои, полы и пастельная SVG-мебель
-import { NEWYEAR_WALLPAPERS, NEWYEAR_FLOORS, NEWYEAR_FURNITURE } from './furniture_newyear.js';
+import { NEWYEAR_WALLPAPERS, NEWYEAR_FLOORS, NEWYEAR_FURNITURE } from './furniture_newyear.js?v=2.2';
 
 export const HOUSE_ROOMS = [
   {

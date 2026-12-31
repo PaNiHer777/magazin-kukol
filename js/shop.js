@@ -1,10 +1,10 @@
 // Сцена 1: Магазин кукол (одевалка с перетаскиванием, аниме-диалоги, касса, энергия и перекус)
-import { DOLLS, WARDROBE_CATEGORIES, WARDROBE_ITEMS, getItemById } from './data/wardrobe.js';
-import { CUSTOMERS, REQUESTS } from './data/customers.js';
-import { SELLER_FOOD, EMERGENCY_SNACK } from './data/food.js';
-import { evaluateOutfit } from './scoring.js';
-import { sfx } from './audio.js';
-import { spawnSparkles, spawnConfetti, flyCoinsToWallet, showToast } from './effects.js';
+import { DOLLS, WARDROBE_CATEGORIES, WARDROBE_ITEMS, getItemById } from './data/wardrobe.js?v=2.2';
+import { CUSTOMERS, REQUESTS } from './data/customers.js?v=2.2';
+import { SELLER_FOOD, EMERGENCY_SNACK } from './data/food.js?v=2.2';
+import { evaluateOutfit } from './scoring.js?v=2.2';
+import { sfx } from './audio.js?v=2.2';
+import { spawnSparkles, spawnConfetti, flyCoinsToWallet, showToast } from './effects.js?v=2.2';
 
 const CUSTOMERS_PER_DAY = 5;
 const ENERGY_COST_PER_CUSTOMER = 25;

@@ -1,11 +1,13 @@
-// Точка входа игры «Магазин кукол» v2.0
-import { loadState, saveState, resetState } from './storage.js';
-import { sfx } from './audio.js';
-import { ShopController } from './shop.js';
-import { HouseController } from './house.js';
-import { DOLLS, getItemById } from './data/wardrobe.js';
-import { ACHIEVEMENTS, getLevelInfo, addShopXp, checkAndUnlockAchievements } from './progression.js';
-import { spawnConfetti, showToast } from './effects.js';
+// Точка входа игры «Магазин кукол»
+export const APP_VERSION = '2.2';
+
+import { loadState, saveState, resetState } from './storage.js?v=2.2';
+import { sfx } from './audio.js?v=2.2';
+import { ShopController } from './shop.js?v=2.2';
+import { HouseController } from './house.js?v=2.2';
+import { DOLLS, getItemById } from './data/wardrobe.js?v=2.2';
+import { ACHIEVEMENTS, getLevelInfo, addShopXp, checkAndUnlockAchievements } from './progression.js?v=2.2';
+import { spawnConfetti, showToast } from './effects.js?v=2.2';
 
 class GameApp {
   constructor() {
@@ -284,6 +286,41 @@ class GameApp {
   }
 }
 
+function cleanVersionQueryParam() {
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('v')) {
+      url.searchParams.delete('v');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    }
+  } catch {
+    // Игнорируем в средах без History API
+  }
+}
+
+async function checkForAppUpdate() {
+  if (window.location.protocol === 'file:') return;
+  try {
+    const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const remoteVersion = typeof data?.version === 'string' ? data.version.trim() : '';
+    if (!remoteVersion || remoteVersion === APP_VERSION) return;
+
+    const reloadKey = 'magazin_kukol_reloaded_ver';
+    if (sessionStorage.getItem(reloadKey) === remoteVersion) return;
+    sessionStorage.setItem(reloadKey, remoteVersion);
+
+    const url = new URL(window.location.href);
+    url.searchParams.set('v', remoteVersion);
+    window.location.replace(url.toString());
+  } catch {
+    // Тихо игнорируем при отсутствии сети или офлайн-открытии
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  cleanVersionQueryParam();
+  checkForAppUpdate();
   window.__dollShopApp = new GameApp();
 });

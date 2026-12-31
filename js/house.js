@@ -1,7 +1,7 @@
 // Сцена 2: Дом продавца (4 комнаты, покупка мебели, обоев, полов, drag-and-drop)
-import { HOUSE_ROOMS, WALLPAPERS, FLOORS, FURNITURE_CATALOG, getFurnitureById } from './data/furniture.js';
-import { sfx } from './audio.js';
-import { spawnSparkles } from './effects.js';
+import { HOUSE_ROOMS, WALLPAPERS, FLOORS, FURNITURE_CATALOG, getFurnitureById } from './data/furniture.js?v=2.2';
+import { sfx } from './audio.js?v=2.2';
+import { spawnSparkles } from './effects.js?v=2.2';
 
 export class HouseController {
   constructor(rootEl, app) {
