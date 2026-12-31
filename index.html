@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Магазин кукол</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Верхняя панель HUD -->
+    <header class="top-hud">
+      <div class="hud-left">
+        <div class="game-logo">🎀 Магазин кукол</div>
+        <span class="hud-pill scene-pill" id="hud-scene-badge">🎀 Магазин кукол</span>
+        <span class="hud-pill day-pill" id="hud-day">День 1</span>
+      </div>
+
+      <div class="hud-right">
+        <div class="energy-widget" title="Энергия продавца">
+          <span class="energy-icon">⚡</span>
+          <div class="energy-bar">
+            <div class="energy-fill" id="hud-energy-fill" style="width: 100%;"></div>
+          </div>
+          <span class="energy-val" id="hud-energy-text">100%</span>
+        </div>
+
+        <div class="money-widget" title="Заработанные деньги">
+          <img src="assets/ui/money.png" alt="Деньги" />
+          <span id="hud-money">120 ₽</span>
+        </div>
+
+        <button class="hud-icon-btn" id="btn-mute" title="Звуки интерфейса">🔊</button>
+        <button class="hud-icon-btn" id="btn-reset-save" title="Начать заново">↺</button>
+      </div>
+    </header>
+
+    <!-- Основная игровая сцена -->
+    <main id="game-stage" class="game-stage"></main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
