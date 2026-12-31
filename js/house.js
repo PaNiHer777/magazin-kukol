@@ -1,6 +1,7 @@
 // Сцена 2: Дом продавца (4 комнаты, покупка мебели, обоев, полов, drag-and-drop)
 import { HOUSE_ROOMS, WALLPAPERS, FLOORS, FURNITURE_CATALOG, getFurnitureById } from './data/furniture.js';
 import { sfx } from './audio.js';
+import { spawnSparkles } from './effects.js';
 
 export class HouseController {
   constructor(rootEl, app) {
@@ -55,8 +56,11 @@ export class HouseController {
     this.activeRoomState.items.push(newItem);
     this.selectedInstanceId = instanceId;
     this.app.saveAndUpdateHud();
+    this.app.checkAchievements();
     sfx.cash();
     this.render();
+    const canvas = this.root.querySelector('#house-room-canvas');
+    spawnSparkles(canvas, 6);
   }
 
   placeFromStorage(storageIndex) {
@@ -127,6 +131,7 @@ export class HouseController {
     }
     this.activeRoomState.wallpaper = wpId;
     this.app.saveAndUpdateHud();
+    this.app.checkAchievements();
     this.render();
   }
 
@@ -147,6 +152,7 @@ export class HouseController {
     }
     this.activeRoomState.floor = flId;
     this.app.saveAndUpdateHud();
+    this.app.checkAchievements();
     this.render();
   }
 

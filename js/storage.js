@@ -7,12 +7,19 @@ export function createDefaultState() {
     day: 1,
     money: 120, // Стартовый капитал (хватит на перекус и первую покупку)
     energy: 100, // 0..100
+    xp: 0,
     scene: 'shop', // 'shop' | 'house'
     muted: false,
+    achievements: [], // массив открытых id достижений
+    album: [], // сохранённые образы кукол (до 24)
     stats: {
       totalCustomers: 0,
       totalEarned: 0,
       bestScore: 0,
+      streak: 0,
+      bestStreak: 0,
+      vipPerfectCount: 0,
+      usedNewYearItem: false,
     },
     house: {
       activeRoom: 'room_living',
@@ -38,6 +45,8 @@ export function loadState() {
     return {
       ...def,
       ...parsed,
+      achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
+      album: Array.isArray(parsed.album) ? parsed.album : [],
       stats: { ...def.stats, ...(parsed.stats || {}) },
       house: {
         ...def.house,

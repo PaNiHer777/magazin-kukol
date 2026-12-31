@@ -3,6 +3,7 @@
 import { EXTRA_WARDROBE_ITEMS } from './wardrobe_extra.js';
 import { FACE_WARDROBE_ITEMS } from './wardrobe_faces.js';
 import { NEWYEAR_AND_SHOES_ITEMS } from './wardrobe_newyear.js';
+import { VIP_WARDROBE_ITEMS } from './wardrobe_vip.js';
 
 export const DOLLS = [
   {
@@ -1135,6 +1136,7 @@ export const WARDROBE_ITEMS = [
   ...FACE_WARDROBE_ITEMS,
   ...EXTRA_WARDROBE_ITEMS,
   ...NEWYEAR_AND_SHOES_ITEMS,
+  ...VIP_WARDROBE_ITEMS,
 ];
 
 export function getItemById(id) {

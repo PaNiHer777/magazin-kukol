@@ -4,6 +4,7 @@ import { CUSTOMERS, REQUESTS } from './data/customers.js';
 import { SELLER_FOOD, EMERGENCY_SNACK } from './data/food.js';
 import { evaluateOutfit } from './scoring.js';
 import { sfx } from './audio.js';
+import { spawnSparkles, spawnConfetti, flyCoinsToWallet, showToast } from './effects.js';
 
 const CUSTOMERS_PER_DAY = 5;
 const ENERGY_COST_PER_CUSTOMER = 25;
@@ -42,7 +43,8 @@ export class ShopController {
   _buildShiftQueue() {
     const shuffledReqs = [...REQUESTS].sort(() => Math.random() - 0.5).slice(0, CUSTOMERS_PER_DAY);
     const usedBuyers = new Set();
-    return shuffledReqs.map((req) => {
+    const vipSlot = Math.random() < 0.5 ? 3 : 4;
+    return shuffledReqs.map((req, idx) => {
       const preferred = (req.preferredBuyers || [])
         .map((id) => CUSTOMERS.find((c) => c.id === id))
         .filter((c) => c && !usedBuyers.has(c.id));
@@ -52,7 +54,7 @@ export class ShopController {
         buyer = pool[Math.floor(Math.random() * pool.length)] || CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)];
       }
       usedBuyers.add(buyer.id);
-      return { buyer, request: req };
+      return { buyer, request: req, isVip: idx === vipSlot };
     });
   }
 
@@ -82,11 +84,13 @@ export class ShopController {
     if (!item) return;
     sfx.equip();
 
+    let equippedNow = false;
     if (this.selection[item.category] === item.id) {
       this.selection[item.category] = null;
       delete this.layerTransforms[item.category];
       if (this.selectedLayerCat === item.category) this.selectedLayerCat = null;
     } else {
+      equippedNow = true;
       this.selection[item.category] = item.id;
       this.layerTransforms[item.category] = { top: item.pos.top, left: item.pos.left, scale: 1 };
       this.selectedLayerCat = item.category;
@@ -102,6 +106,12 @@ export class ShopController {
       }
     }
     this.render();
+    if (equippedNow) {
+      const canvas = this.root.querySelector('#doll-canvas');
+      spawnSparkles(canvas, 6);
+      const layerEl = this.root.querySelector(`.doll-layer[data-layer-cat="${item.category}"]`);
+      if (layerEl) layerEl.classList.add('layer-pop');
+    }
   }
 
   adjustSelectedLayerScale(delta) {
@@ -135,7 +145,13 @@ export class ShopController {
 
   submitOrder() {
     if (this.phase !== 'serving' || this.isHungry || !this.currentOrder) return;
+    const submitBtn = this.root.querySelector('#btn-submit-order');
+    const isVip = Boolean(this.currentOrder.isVip);
     const result = evaluateOutfit(this.selection, this.currentOrder.request);
+    if (isVip) {
+      result.payment = Math.round(result.payment * 1.5);
+      result.isVip = true;
+    }
     this.lastResult = result;
     this.phase = 'result';
     this.selectedLayerCat = null;
@@ -143,16 +159,76 @@ export class ShopController {
     this.dayEarned += result.payment;
     this.dayScores.push(result.score);
 
+    const stats = this.app.state.stats;
     this.app.state.money += result.payment;
     this.app.state.energy = Math.max(0, this.app.state.energy - ENERGY_COST_PER_CUSTOMER);
-    this.app.state.stats.totalCustomers += 1;
-    this.app.state.stats.totalEarned += result.payment;
-    if (result.score > this.app.state.stats.bestScore) {
-      this.app.state.stats.bestScore = result.score;
+    stats.totalCustomers += 1;
+    stats.totalEarned += result.payment;
+    if (result.score > stats.bestScore) stats.bestScore = result.score;
+    if (result.score >= 8) {
+      stats.streak = (stats.streak || 0) + 1;
+      if (stats.streak > (stats.bestStreak || 0)) stats.bestStreak = stats.streak;
+    } else {
+      stats.streak = 0;
     }
-    this.app.saveAndUpdateHud();
+    if (isVip && result.score >= 9) {
+      stats.vipPerfectCount = (stats.vipPerfectCount || 0) + 1;
+    }
+    const wornItems = Object.values(this.selection).filter(Boolean).map(getItemById).filter(Boolean);
+    if (wornItems.some((it) => (it.styles || []).includes('winter'))) {
+      stats.usedNewYearItem = true;
+    }
+
+    const earnedXp = 10 + result.score * 2 + (isVip ? 12 : 0);
+    this.app.recordProgress(earnedXp);
     sfx.cash();
+    flyCoinsToWallet(submitBtn, result.score >= 8 ? 8 : 4);
+    if (result.score >= 9) {
+      spawnConfetti(isVip ? 38 : 26);
+    }
     this.render();
+  }
+
+  saveCurrentDollToAlbum() {
+    const hasAnything = Object.values(this.selection).some(Boolean);
+    if (!hasAnything) {
+      sfx.error();
+      showToast('Сначала одень куколку!', 'Надень хотя бы одну вещь, чтобы сделать фото', '📸');
+      return;
+    }
+    const album = this.app.state.album || [];
+    const entry = {
+      id: `photo_${Date.now()}`,
+      dollId: this.selectedDoll,
+      selection: { ...this.selection },
+      layerTransforms: JSON.parse(JSON.stringify(this.layerTransforms)),
+      score: this.phase === 'result' && this.lastResult ? this.lastResult.score : null,
+      day: this.app.state.day,
+    };
+    album.unshift(entry);
+    if (album.length > 24) album.length = 24;
+    this.app.state.album = album;
+    this.app.saveAndUpdateHud();
+    this.app.checkAchievements();
+    sfx.equip();
+    const canvas = this.root.querySelector('#doll-canvas');
+    spawnSparkles(canvas, 8);
+    showToast('Сохранено в фотоальбом!', `Всего фото в коллекции: ${album.length}`, '📸');
+  }
+
+  loadFromAlbum(entry) {
+    if (!entry) return;
+    this.selectedDoll = entry.dollId || DOLLS[0].id;
+    this.selection = {
+      hair: null, face: null, outfit: null, top: null, skirt: null, shoes: null, accessory: null, hand: null,
+      ...(entry.selection || {}),
+    };
+    this.layerTransforms = JSON.parse(JSON.stringify(entry.layerTransforms || {}));
+    this.selectedLayerCat = null;
+    sfx.equip();
+    this.render();
+    const canvas = this.root.querySelector('#doll-canvas');
+    spawnSparkles(canvas, 6);
   }
 
   nextCustomer() {
@@ -233,9 +309,12 @@ export class ShopController {
           <!-- Левая часть: Покупатель + аниме-облачко -->
           <div class="customer-column">
             ${order ? `
-              <div class="anime-bubble ${this.phase === 'result' ? 'bubble-result' : ''}">
+              <div class="anime-bubble ${order.isVip ? 'bubble-vip' : ''} ${this.phase === 'result' ? 'bubble-result' : ''}">
                 <div class="bubble-header">
-                  <span class="buyer-badge">${order.buyer.name}</span>
+                  <div class="buyer-badges-row">
+                    <span class="buyer-badge">${order.buyer.name}</span>
+                    ${order.isVip ? '<span class="vip-badge">👑 VIP ×1.5</span>' : ''}
+                  </div>
                   <span class="shift-pill">${progressText}</span>
                 </div>
                 <p class="bubble-text">
@@ -316,6 +395,7 @@ export class ShopController {
             ` : ''}
 
             <div class="doll-actions">
+              <button class="btn-photo" id="btn-save-album" title="Сохранить куколку в фотоальбом">📸</button>
               ${this.phase === 'serving' ? `
                 <button class="btn-secondary" id="btn-reset-doll" ${this.isHungry ? 'disabled' : ''}>Снять всё</button>
                 <button class="btn-cash" id="btn-submit-order" ${this.isHungry ? 'disabled' : ''}>
@@ -482,6 +562,9 @@ export class ShopController {
     this.root.querySelectorAll('[data-item]').forEach((btn) => {
       btn.addEventListener('click', () => this.toggleItem(btn.dataset.item));
     });
+
+    const btnSaveAlbum = this.root.querySelector('#btn-save-album');
+    if (btnSaveAlbum) btnSaveAlbum.addEventListener('click', () => this.saveCurrentDollToAlbum());
 
     const btnReset = this.root.querySelector('#btn-reset-doll');
     if (btnReset) {
