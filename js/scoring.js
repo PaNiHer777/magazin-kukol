@@ -1,5 +1,5 @@
 // Система оценки образа от 0 до 10 и расчёта оплаты на кассе
-import { getItemById, COLOR_LABELS, STYLE_LABELS } from './data/wardrobe.js?v=2.2';
+import { getItemById, COLOR_LABELS, STYLE_LABELS } from './data/wardrobe.js?v=2.3';
 
 /**
  * Оценивает собранный образ куклы относительно запроса покупателя.

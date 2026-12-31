@@ -1,7 +1,7 @@
 // Сцена 2: Дом продавца (4 комнаты, покупка мебели, обоев, полов, drag-and-drop)
-import { HOUSE_ROOMS, WALLPAPERS, FLOORS, FURNITURE_CATALOG, getFurnitureById } from './data/furniture.js?v=2.2';
-import { sfx } from './audio.js?v=2.2';
-import { spawnSparkles } from './effects.js?v=2.2';
+import { HOUSE_ROOMS, WALLPAPERS, FLOORS, FURNITURE_CATALOG, getFurnitureById } from './data/furniture.js?v=2.3';
+import { sfx } from './audio.js?v=2.3';
+import { spawnSparkles } from './effects.js?v=2.3';
 
 export class HouseController {
   constructor(rootEl, app) {
@@ -248,8 +248,8 @@ export class HouseController {
         <div class="house-dock">
           <div class="wardrobe-tabs">
             <button class="wardrobe-tab ${this.activeTab === 'furniture' ? 'active' : ''}" data-htab="furniture">🛋️ Мебель и декор (${FURNITURE_CATALOG.length})</button>
-            <button class="wardrobe-tab ${this.activeTab === 'wallpapers' ? 'active' : ''}" data-htab="wallpapers">🎨 Обои</button>
-            <button class="wardrobe-tab ${this.activeTab === 'floors' ? 'active' : ''}" data-htab="floors">🪵 Полы</button>
+            <button class="wardrobe-tab ${this.activeTab === 'wallpapers' ? 'active' : ''}" data-htab="wallpapers">🎨 Обои (${WALLPAPERS.length})</button>
+            <button class="wardrobe-tab ${this.activeTab === 'floors' ? 'active' : ''}" data-htab="floors">🪵 Полы (${FLOORS.length})</button>
             <button class="wardrobe-tab ${this.activeTab === 'storage' ? 'active' : ''}" data-htab="storage">📦 Склад (${state.house.ownedFurniture.length})</button>
           </div>
           ${this.activeTab === 'furniture' ? `

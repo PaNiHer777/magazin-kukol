@@ -1,10 +1,14 @@
 // Каталог кукол, причёсок, одежды и аксессуаров — чистая векторная аниме-графика (SVG)
 // Позиционирование задаётся в процентах от контейнера куклы (230x330)
-import { EXTRA_WARDROBE_ITEMS } from './wardrobe_extra.js?v=2.2';
-import { FACE_WARDROBE_ITEMS } from './wardrobe_faces.js?v=2.2';
-import { NEWYEAR_AND_SHOES_ITEMS } from './wardrobe_newyear.js?v=2.2';
-import { VIP_WARDROBE_ITEMS } from './wardrobe_vip.js?v=2.2';
-import { DENIM_WARDROBE_ITEMS } from './wardrobe_denim.js?v=2.2';
+import { EXTRA_WARDROBE_ITEMS } from './wardrobe_extra.js?v=2.3';
+import { FACE_WARDROBE_ITEMS } from './wardrobe_faces.js?v=2.3';
+import { NEWYEAR_AND_SHOES_ITEMS } from './wardrobe_newyear.js?v=2.3';
+import { VIP_WARDROBE_ITEMS } from './wardrobe_vip.js?v=2.3';
+import { DENIM_WARDROBE_ITEMS } from './wardrobe_denim.js?v=2.3';
+import { MEGA_HEAD_ITEMS } from './wardrobe_mega_head.js?v=2.3';
+import { MEGA_CLOTHES_ITEMS } from './wardrobe_mega_clothes.js?v=2.3';
+import { MEGA_BOTTOMS_ITEMS } from './wardrobe_mega_bottoms.js?v=2.3';
+import { MEGA_EXTRAS_ITEMS } from './wardrobe_mega_extras.js?v=2.3';
 
 export const DOLLS = [
   {
@@ -1139,6 +1143,10 @@ export const WARDROBE_ITEMS = [
   ...NEWYEAR_AND_SHOES_ITEMS,
   ...VIP_WARDROBE_ITEMS,
   ...DENIM_WARDROBE_ITEMS,
+  ...MEGA_HEAD_ITEMS,
+  ...MEGA_CLOTHES_ITEMS,
+  ...MEGA_BOTTOMS_ITEMS,
+  ...MEGA_EXTRAS_ITEMS,
 ];
 
 export function getItemById(id) {

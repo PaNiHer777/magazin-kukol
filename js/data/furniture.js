@@ -1,5 +1,6 @@
 // Дом продавца: 4 комнаты, обои, полы и пастельная SVG-мебель
-import { NEWYEAR_WALLPAPERS, NEWYEAR_FLOORS, NEWYEAR_FURNITURE } from './furniture_newyear.js?v=2.2';
+import { NEWYEAR_WALLPAPERS, NEWYEAR_FLOORS, NEWYEAR_FURNITURE } from './furniture_newyear.js?v=2.3';
+import { MEGA_WALLPAPERS, MEGA_FLOORS, MEGA_FURNITURE } from './furniture_mega.js?v=2.3';
 
 export const HOUSE_ROOMS = [
   {
@@ -81,6 +82,7 @@ export const WALLPAPERS = [
     preview: 'radial-gradient(#ff7096 18%, transparent 20%) 0 0 / 12px 12px, #ffebf1',
   },
   ...NEWYEAR_WALLPAPERS,
+  ...MEGA_WALLPAPERS,
 ];
 
 export const FLOORS = [
@@ -114,6 +116,7 @@ export const FLOORS = [
     preview: '#b7ebdd',
   },
   ...NEWYEAR_FLOORS,
+  ...MEGA_FLOORS,
 ];
 
 // Милые пастельные SVG-предметы мебели и декора
@@ -740,6 +743,7 @@ export const FURNITURE_CATALOG = [
     </svg>`,
   },
   ...NEWYEAR_FURNITURE,
+  ...MEGA_FURNITURE,
 ];
 
 export function getFurnitureById(id) {

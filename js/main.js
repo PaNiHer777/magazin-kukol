@@ -1,13 +1,13 @@
 // Точка входа игры «Магазин кукол»
-export const APP_VERSION = '2.2';
+export const APP_VERSION = '2.3';
 
-import { loadState, saveState, resetState } from './storage.js?v=2.2';
-import { sfx } from './audio.js?v=2.2';
-import { ShopController } from './shop.js?v=2.2';
-import { HouseController } from './house.js?v=2.2';
-import { DOLLS, getItemById } from './data/wardrobe.js?v=2.2';
-import { ACHIEVEMENTS, getLevelInfo, addShopXp, checkAndUnlockAchievements } from './progression.js?v=2.2';
-import { spawnConfetti, showToast } from './effects.js?v=2.2';
+import { loadState, saveState, resetState } from './storage.js?v=2.3';
+import { sfx } from './audio.js?v=2.3';
+import { ShopController } from './shop.js?v=2.3';
+import { HouseController } from './house.js?v=2.3';
+import { DOLLS, getItemById } from './data/wardrobe.js?v=2.3';
+import { ACHIEVEMENTS, getLevelInfo, addShopXp, checkAndUnlockAchievements } from './progression.js?v=2.3';
+import { spawnConfetti, showToast } from './effects.js?v=2.3';
 
 class GameApp {
   constructor() {
