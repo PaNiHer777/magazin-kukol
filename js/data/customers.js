@@ -263,4 +263,22 @@ export const REQUESTS = [
     styles: ['winter', 'cozy', 'cute'],
     wantCategories: ['hair', 'outfit_or_combo', 'accessory'],
   },
+  {
+    id: 'req_denim_street',
+    preferredBuyers: ['buyer_7', 'buyer_4'],
+    text: 'Хочу стильный городской лук в джинсах! Подбери крутые джинсы (багги, рваные или с котиками), удобную кофточку и кеды!',
+    hint: 'Голубой / повседневный • Джинсы + кофта + обувь',
+    colors: ['blue', 'white', 'pastel'],
+    styles: ['casual', 'sporty', 'cute'],
+    wantCategories: ['hair', 'outfit_or_combo', 'accessory'],
+  },
+  {
+    id: 'req_summer_shorts',
+    preferredBuyers: ['buyer_3', 'buyer_5'],
+    text: 'На улице так солнечно! Подбери моей куколке милые джинсовые шорты, яркую кофточку и сумочку или бабл-ти в руки!',
+    hint: 'Летний стиль • Джинсовые шорты + кофточка',
+    colors: ['blue', 'pink', 'white', 'pastel'],
+    styles: ['cute', 'casual', 'pastel'],
+    wantCategories: ['hair', 'outfit_or_combo', 'accessory'],
+  },
 ];

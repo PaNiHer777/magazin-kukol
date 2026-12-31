@@ -4,6 +4,7 @@ import { EXTRA_WARDROBE_ITEMS } from './wardrobe_extra.js';
 import { FACE_WARDROBE_ITEMS } from './wardrobe_faces.js';
 import { NEWYEAR_AND_SHOES_ITEMS } from './wardrobe_newyear.js';
 import { VIP_WARDROBE_ITEMS } from './wardrobe_vip.js';
+import { DENIM_WARDROBE_ITEMS } from './wardrobe_denim.js';
 
 export const DOLLS = [
   {
@@ -23,7 +24,7 @@ export const WARDROBE_CATEGORIES = [
   { id: 'face', label: 'Лица', icon: '😊' },
   { id: 'outfit', label: 'Платья и костюмы', icon: '👗' },
   { id: 'top', label: 'Кофты', icon: '👚' },
-  { id: 'skirt', label: 'Юбки', icon: '🩰' },
+  { id: 'skirt', label: 'Юбки и джинсы', icon: '👖' },
   { id: 'shoes', label: 'Обувь', icon: '👟' },
   { id: 'accessory', label: 'Аксессуары', icon: '🎀' },
   { id: 'hand', label: 'В руки', icon: '👜' },
@@ -1137,6 +1138,7 @@ export const WARDROBE_ITEMS = [
   ...EXTRA_WARDROBE_ITEMS,
   ...NEWYEAR_AND_SHOES_ITEMS,
   ...VIP_WARDROBE_ITEMS,
+  ...DENIM_WARDROBE_ITEMS,
 ];
 
 export function getItemById(id) {
